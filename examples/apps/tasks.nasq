@@ -1,0 +1,24 @@
+app "مهامي" {
+  id "my-tasks"
+  kind web
+  language ar
+  blueprint "local-crud@1"
+  storage sqlite
+
+  model Task {
+    title text required
+    done bool default false
+  }
+
+  page "/tasks" {
+    manage Task
+    show title, done
+  }
+
+  accept create
+  accept update
+  accept delete
+  accept persist
+  accept reject-empty-title
+  accept keyboard
+}

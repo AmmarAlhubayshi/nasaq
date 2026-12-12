@@ -1,0 +1,12 @@
+{
+  "version": "nasaq-app/1",
+  "app": { "id": "my-tasks", "title": "مهامي", "locale": "ar", "kind": "web" },
+  "blueprint": "local-crud@1",
+  "storage": "sqlite",
+  "model": {
+    "name": "Task",
+    "fields": { "title": { "type": "text", "required": true }, "done": { "type": "boolean", "default": false } }
+  },
+  "page": { "path": "/tasks", "manage": "Task", "show": ["title", "done"] },
+  "acceptance": ["create", "update", "delete", "persist", "reject-empty-title", "keyboard"]
+}
