@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-13",
+  "freshContext": true,
+  "personalData": false,
+  "stagedData": "Bundled example order only",
+  "pageErrors": [],
+  "records": [
+    {
+      "file": "docs/media/nasaq-workbench.png",
+      "label": "Actual six-language execution with verified output",
+      "width": 1520,
+      "height": 1600,
+      "scrollWidth": 1520
+    },
+    {
+      "file": "docs/media/nasaq-app-factory.png",
+      "label": "Actual bounded application blueprint preview, not arbitrary generation",
+      "width": 1520,
+      "height": 1080,
+      "scrollWidth": 1520
+    },
+    {
+      "file": "docs/media/nasaq-mobile.png",
+      "label": "Actual responsive Arabic workbench",
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430
+    }
+  ]
+}
