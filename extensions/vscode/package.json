@@ -1,0 +1,16 @@
+{
+  "name": "nasaq-local",
+  "displayName": "Nasaq Local",
+  "description": "Local Nasaq diagnostics, contracts, navigation and reviewed edits.",
+  "version": "0.1.0",
+  "publisher": "nasaq-local",
+  "private": true,
+  "engines": { "vscode": "^1.82.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:nasaq"],
+  "main": "./dist/extension.cjs",
+  "capabilities": { "untrustedWorkspaces": { "supported": false }, "virtualWorkspaces": false },
+  "contributes": {
+    "languages": [{ "id": "nasaq", "aliases": ["Nasaq", "نسق"], "extensions": [".nasq"] }]
+  }
+}
