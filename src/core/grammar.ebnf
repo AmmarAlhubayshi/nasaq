@@ -1,0 +1,22 @@
+(* Nasaq language/0.2, accepting unannotated 0.1 source. Layout constraints and invocation limits are normative
+   in NASAQ_LANGUAGE_SPEC.md. Whitespace/comments separate tokens. *)
+program       = { import }, ( flow | definition ), EOF ;
+import        = "use", language, string, "as", identifier, [ ";" ] ;
+language      = "typescript" | "javascript" | "python" | "c" | "cpp" | "csharp" | "wasm" ;
+signature     = identifier, "(", identifier, ":", identifier, ")", [ "->", identifier ] ;
+flow          = "flow", signature, "{", { let_assignment }, return, "}" ;
+definition    = "def", signature, ":", { def_assignment }, return ;
+let_assignment = "let", assignment ;
+def_assignment = [ "let" ], assignment ;
+assignment    = identifier, "=", [ "await" ], call, [ ";" ] ;
+call          = identifier, ".", identifier, "(", identifier, ")" ;
+return        = "return", identifier, { pipe_stage }, [ ";" ] ;
+pipe_stage    = "|>", identifier, ".", identifier ;
+identifier    = ( ASCII_LETTER | "_" ), { ASCII_LETTER | ASCII_DIGIT | "_" } ;
+string        = '"', { STRING_CHARACTER }, '"' ;
+(* STRING_CHARACTER excludes quote, backslash and LF. No expression literals.
+   Keywords are bare contextual words, never quoted strings.
+   def header occupies its own physical line; layout is checked separately.
+   Contextual lookahead: after '=', await is consumed greedily as a marker.
+   In def, identifier followed by '=' wins over optional let as a marker.
+   At least one component invocation; <=24 total calls, <=16 imports. *)
