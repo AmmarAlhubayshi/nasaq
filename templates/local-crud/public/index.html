@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>مهامي</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>صُنع باستخدام نسق · تطبيق محلي</span>
+        <h1 id="app-title">مهامي</h1>
+        <p id="intro">مساحة بسيطة لتنظيم يومك. تبقى مهامك على هذا الجهاز.</p>
+      </header>
+      <form id="create-form">
+        <label id="title-label" for="task-title">مهمة جديدة</label>
+        <div class="composer">
+          <input
+            id="task-title"
+            name="title"
+            maxlength="200"
+            autocomplete="off"
+            required
+            placeholder="ما الذي تريد إنجازه؟"
+          /><button id="add-button" type="submit">إضافة مهمة</button>
+        </div>
+      </form>
+      <div class="list-heading">
+        <h2 id="list-title">المهام</h2>
+        <span id="count">0</span>
+      </div>
+      <p id="empty">لا توجد مهام بعد. أضف أول مهمة.</p>
+      <ul id="tasks" aria-labelledby="list-title"></ul>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p id="error" role="alert"></p>
+      <footer id="footer">
+        حفظ محلي باستخدام SQLite · بلا حسابات أو مزامنة سحابية
+      </footer>
+    </main>
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>
