@@ -1,0 +1,11 @@
+// Synthetic pricing and risk rules only; not a financial model.
+use typescript "orders" as pricing
+use python "risk" as risk
+use javascript "receipt" as receipt
+
+flow checkout(order: Order) {
+  let quote = await pricing.quote(order)
+  let decision = await risk.assess(quote)
+  let result = await receipt.create(decision)
+  return result
+}

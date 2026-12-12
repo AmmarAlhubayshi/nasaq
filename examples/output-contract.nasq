@@ -1,0 +1,5 @@
+// عقد خرج اختياري؛ يُفحص قبل تشغيل أي مكوّن
+use typescript "numbers@1.0.0" as numbers
+
+def prepare(order: Order) -> NumberValue:
+    return order |> numbers.prepare

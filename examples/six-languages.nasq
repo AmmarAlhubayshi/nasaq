@@ -1,0 +1,16 @@
+use typescript "numbers@1.0.0" as numbers
+use javascript "adjust@1.0.0" as adjust
+use c "scale@1.0.0" as scale
+use cpp "clamp@1.0.0" as clamp
+use csharp "offset@1.0.0" as offset
+use python "inspect@1.0.0" as inspect
+
+flow six(order: Order) {
+  return order
+    |> numbers.prepare
+    |> adjust.apply
+    |> scale.double
+    |> clamp.limit
+    |> offset.add
+    |> inspect.describe
+}

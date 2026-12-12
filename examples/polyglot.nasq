@@ -1,0 +1,15 @@
+// TypeScript → JavaScript → C → C++ → Python
+use typescript "numbers" as numbers
+use javascript "adjust" as adjust
+use c "scale" as scale
+use cpp "clamp" as clamp
+use python "inspect" as inspect
+
+flow polyglot(order: Order) {
+  let initial = numbers.prepare(order)
+  let adjusted = await adjust.apply(initial)
+  let doubled = await scale.double(adjusted)
+  let bounded = await clamp.limit(doubled)
+  let result = await inspect.describe(bounded)
+  return result
+}

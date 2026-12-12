@@ -1,0 +1,14 @@
+use typescript "numbers@1.0.0" as numbers
+use javascript "adjust@1.0.0" as adjust
+use c "scale@1.0.0" as scale
+use cpp "clamp@1.0.0" as clamp
+use python "inspect@1.0.0" as inspect
+
+flow simple(order: Order) {
+  return order
+    |> numbers.prepare
+    |> adjust.apply
+    |> scale.double
+    |> clamp.limit
+    |> inspect.describe
+}

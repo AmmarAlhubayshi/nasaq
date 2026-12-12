@@ -1,0 +1,7 @@
+# Simple, explicit and inspectable
+use typescript "numbers@1.0.0" as numbers
+use javascript "adjust@1.0.0" as adjust
+
+def simple(order: Order):
+    value = numbers.prepare(order)
+    return value |> adjust.apply
