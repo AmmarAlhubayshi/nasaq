@@ -1,0 +1,186 @@
+[
+  {
+    "id": "flow-pipe-v1",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) { return v |> n.prepare }",
+    "target": "nasaq-language/0.1",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  },
+  {
+    "id": "def-await-v1",
+    "source": "use typescript \"numbers@1.0.0\" as n\ndef x(v: Order):\n    result = await n.prepare(v)\n    return result",
+    "target": "nasaq-language/0.1",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  },
+  {
+    "id": "flow-bindings-v1",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) { let result = await n.prepare(v); return result; }",
+    "target": "nasaq-language/0.1",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  },
+  {
+    "id": "contextual-keywords",
+    "source": "use typescript \"numbers\" as await\ndef x(v: Order):\n    let = await await.prepare(v)\n    return let",
+    "target": "nasaq-language/0.1",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  },
+  {
+    "id": "output-rejected-v1",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) -> NumberValue { return v |> n.prepare }",
+    "target": "nasaq-language/0.1",
+    "compatible": false,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.2"
+  },
+  {
+    "id": "output-accepted-v2",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) -> NumberValue { return v |> n.prepare }",
+    "target": "nasaq-language/0.2",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.2"
+  },
+  {
+    "id": "def-output-v2",
+    "source": "use typescript \"numbers@1.0.0\" as n\ndef x(v: Order) -> NumberValue:\n    return v |> n.prepare",
+    "target": "nasaq-language/0.2",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.2"
+  },
+  {
+    "id": "arrow-comment",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) { return v |> n.prepare }\n# -> NumberValue\n// -> Other",
+    "target": "nasaq-language/0.1",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  },
+  {
+    "id": "arrow-string",
+    "source": "use typescript \"demo->name\" as n\nflow x(v: Order) { return v |> n.prepare }",
+    "target": "nasaq-language/0.1",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  },
+  {
+    "id": "semantic-not-checked",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Missing) { return v |> n.prepare }",
+    "target": "nasaq-language/0.1",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  },
+  {
+    "id": "unknown-output-not-semantically-checked",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) -> Unknown { return v |> n.prepare }",
+    "target": "nasaq-language/0.2",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.2"
+  },
+  {
+    "id": "future-version",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) { return v |> n.prepare }",
+    "target": "nasaq-language/0.3",
+    "compatible": false,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  },
+  {
+    "id": "unindented-def",
+    "source": "use typescript \"numbers@1.0.0\" as n\ndef x(v: Order):\nreturn v |> n.prepare",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "tab-def",
+    "source": "use typescript \"numbers@1.0.0\" as n\ndef x(v: Order):\n\treturn v |> n.prepare",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "nested-call",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) { let r = n.prepare(n.prepare(v)); return r }",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "multiple-arguments",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) { let r = n.prepare(v,v); return r }",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "multiple-definitions",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) { return v |> n.prepare }\nflow x(v: Order) { return v |> n.prepare }",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "no-invocation",
+    "source": "flow x(v: Order) { return v }",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "quoted-keyword",
+    "source": "use typescript \"numbers@1.0.0\" as n\n\"flow\" x(v: Order) { return v |> n.prepare }",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "numeric-literal",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v: Order) { let r = 1; return r }",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "unicode-identifier",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow طلب(v: Order) { return v |> n.prepare }",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "missing-type-colon",
+    "source": "use typescript \"numbers@1.0.0\" as n\nflow x(v Order) { return v |> n.prepare }",
+    "target": "nasaq-language/0.2",
+    "compatible": false,
+    "syntaxValid": false,
+    "minimumSourceVersion": null
+  },
+  {
+    "id": "unknown-alias-syntax-valid",
+    "source": "flow x(v: Order) { return v |> n.prepare }",
+    "target": "nasaq-language/0.1",
+    "compatible": true,
+    "syntaxValid": true,
+    "minimumSourceVersion": "nasaq-language/0.1"
+  }
+]

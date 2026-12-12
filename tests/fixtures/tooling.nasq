@@ -1,0 +1,5 @@
+use typescript "numbers" as n;
+flow x(v: Order) {
+    let r= n.prepare( v );
+    return r;
+}

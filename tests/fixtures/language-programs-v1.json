@@ -1,0 +1,386 @@
+[
+  {
+    "id": "checkout",
+    "source": "// تسعير، تقييم، ثم إيصال — بيانات تجريبية\nuse typescript \"orders\" as pricing\nuse python \"risk\" as risk\nuse javascript \"receipt\" as receipt\n\nflow checkout(order: Order) {\n  let quote = await pricing.quote(order)\n  let decision = await risk.assess(quote)\n  let result = await receipt.create(decision)\n  return result\n}",
+    "program": {
+      "imports": [
+        {
+          "language": "typescript",
+          "component": "orders",
+          "alias": "pricing",
+          "line": 2
+        },
+        {
+          "language": "python",
+          "component": "risk",
+          "alias": "risk",
+          "line": 3
+        },
+        {
+          "language": "javascript",
+          "component": "receipt",
+          "alias": "receipt",
+          "line": 4
+        }
+      ],
+      "flow": "checkout",
+      "parameter": "order",
+      "inputType": "Order",
+      "steps": [
+        {
+          "variable": "quote",
+          "alias": "pricing",
+          "method": "quote",
+          "argument": "order",
+          "line": 7
+        },
+        {
+          "variable": "decision",
+          "alias": "risk",
+          "method": "assess",
+          "argument": "quote",
+          "line": 8
+        },
+        {
+          "variable": "result",
+          "alias": "receipt",
+          "method": "create",
+          "argument": "decision",
+          "line": 9
+        }
+      ],
+      "returns": "result"
+    }
+  },
+  {
+    "id": "polyglot",
+    "source": "// خمس لغات تتبادل عقدًا عدديًا واضحًا\nuse typescript \"numbers\" as numbers\nuse javascript \"adjust\" as adjust\nuse c \"scale\" as scale\nuse cpp \"clamp\" as clamp\nuse python \"inspect\" as inspect\n\nflow polyglot(order: Order) {\n  let initial = numbers.prepare(order)\n  let adjusted = await adjust.apply(initial)\n  let doubled = await scale.double(adjusted)\n  let bounded = await clamp.limit(doubled)\n  let result = await inspect.describe(bounded)\n  return result\n}",
+    "program": {
+      "imports": [
+        {
+          "language": "typescript",
+          "component": "numbers",
+          "alias": "numbers",
+          "line": 2
+        },
+        {
+          "language": "javascript",
+          "component": "adjust",
+          "alias": "adjust",
+          "line": 3
+        },
+        {
+          "language": "c",
+          "component": "scale",
+          "alias": "scale",
+          "line": 4
+        },
+        {
+          "language": "cpp",
+          "component": "clamp",
+          "alias": "clamp",
+          "line": 5
+        },
+        {
+          "language": "python",
+          "component": "inspect",
+          "alias": "inspect",
+          "line": 6
+        }
+      ],
+      "flow": "polyglot",
+      "parameter": "order",
+      "inputType": "Order",
+      "steps": [
+        {
+          "variable": "initial",
+          "alias": "numbers",
+          "method": "prepare",
+          "argument": "order",
+          "line": 9
+        },
+        {
+          "variable": "adjusted",
+          "alias": "adjust",
+          "method": "apply",
+          "argument": "initial",
+          "line": 10
+        },
+        {
+          "variable": "doubled",
+          "alias": "scale",
+          "method": "double",
+          "argument": "adjusted",
+          "line": 11
+        },
+        {
+          "variable": "bounded",
+          "alias": "clamp",
+          "method": "limit",
+          "argument": "doubled",
+          "line": 12
+        },
+        {
+          "variable": "result",
+          "alias": "inspect",
+          "method": "describe",
+          "argument": "bounded",
+          "line": 13
+        }
+      ],
+      "returns": "result"
+    }
+  },
+  {
+    "id": "contract-error",
+    "source": "// خطأ مقصود: risk يستقبل Quote وليس Order\nuse python \"risk\" as risk\n\nflow invalid(order: Order) {\n  let result = await risk.assess(order)\n  return result\n}",
+    "program": {
+      "imports": [
+        {
+          "language": "python",
+          "component": "risk",
+          "alias": "risk",
+          "line": 2
+        }
+      ],
+      "flow": "invalid",
+      "parameter": "order",
+      "inputType": "Order",
+      "steps": [
+        {
+          "variable": "result",
+          "alias": "risk",
+          "method": "assess",
+          "argument": "order",
+          "line": 5
+        }
+      ],
+      "returns": "result"
+    }
+  },
+  {
+    "id": "pipeline",
+    "source": "// مرر نتيجة كل خطوة إلى التالية مع فحص العقود\nuse typescript \"numbers@1.0.0\" as numbers\nuse javascript \"adjust@1.0.0\" as adjust\nuse c \"scale@1.0.0\" as scale\nuse cpp \"clamp@1.0.0\" as clamp\nuse python \"inspect@1.0.0\" as inspect\n\nflow simple(order: Order) {\n  return order\n    |> numbers.prepare\n    |> adjust.apply\n    |> scale.double\n    |> clamp.limit\n    |> inspect.describe\n}",
+    "program": {
+      "imports": [
+        {
+          "language": "typescript",
+          "component": "numbers@1.0.0",
+          "alias": "numbers",
+          "line": 2
+        },
+        {
+          "language": "javascript",
+          "component": "adjust@1.0.0",
+          "alias": "adjust",
+          "line": 3
+        },
+        {
+          "language": "c",
+          "component": "scale@1.0.0",
+          "alias": "scale",
+          "line": 4
+        },
+        {
+          "language": "cpp",
+          "component": "clamp@1.0.0",
+          "alias": "clamp",
+          "line": 5
+        },
+        {
+          "language": "python",
+          "component": "inspect@1.0.0",
+          "alias": "inspect",
+          "line": 6
+        }
+      ],
+      "flow": "simple",
+      "parameter": "order",
+      "inputType": "Order",
+      "steps": [
+        {
+          "variable": "__nasaq_pipe_0",
+          "alias": "numbers",
+          "method": "prepare",
+          "argument": "order",
+          "line": 10
+        },
+        {
+          "variable": "__nasaq_pipe_1",
+          "alias": "adjust",
+          "method": "apply",
+          "argument": "__nasaq_pipe_0",
+          "line": 11
+        },
+        {
+          "variable": "__nasaq_pipe_2",
+          "alias": "scale",
+          "method": "double",
+          "argument": "__nasaq_pipe_1",
+          "line": 12
+        },
+        {
+          "variable": "__nasaq_pipe_3",
+          "alias": "clamp",
+          "method": "limit",
+          "argument": "__nasaq_pipe_2",
+          "line": 13
+        },
+        {
+          "variable": "__nasaq_pipe_4",
+          "alias": "inspect",
+          "method": "describe",
+          "argument": "__nasaq_pipe_3",
+          "line": 14
+        }
+      ],
+      "returns": "__nasaq_pipe_4"
+    }
+  },
+  {
+    "id": "six-languages",
+    "source": "use typescript \"numbers@1.0.0\" as numbers\nuse javascript \"adjust@1.0.0\" as adjust\nuse c \"scale@1.0.0\" as scale\nuse cpp \"clamp@1.0.0\" as clamp\nuse csharp \"offset@1.0.0\" as offset\nuse python \"inspect@1.0.0\" as inspect\n\nflow six(order: Order) {\n  return order\n    |> numbers.prepare\n    |> adjust.apply\n    |> scale.double\n    |> clamp.limit\n    |> offset.add\n    |> inspect.describe\n}",
+    "program": {
+      "imports": [
+        {
+          "language": "typescript",
+          "component": "numbers@1.0.0",
+          "alias": "numbers",
+          "line": 1
+        },
+        {
+          "language": "javascript",
+          "component": "adjust@1.0.0",
+          "alias": "adjust",
+          "line": 2
+        },
+        {
+          "language": "c",
+          "component": "scale@1.0.0",
+          "alias": "scale",
+          "line": 3
+        },
+        {
+          "language": "cpp",
+          "component": "clamp@1.0.0",
+          "alias": "clamp",
+          "line": 4
+        },
+        {
+          "language": "csharp",
+          "component": "offset@1.0.0",
+          "alias": "offset",
+          "line": 5
+        },
+        {
+          "language": "python",
+          "component": "inspect@1.0.0",
+          "alias": "inspect",
+          "line": 6
+        }
+      ],
+      "flow": "six",
+      "parameter": "order",
+      "inputType": "Order",
+      "steps": [
+        {
+          "variable": "__nasaq_pipe_0",
+          "alias": "numbers",
+          "method": "prepare",
+          "argument": "order",
+          "line": 10
+        },
+        {
+          "variable": "__nasaq_pipe_1",
+          "alias": "adjust",
+          "method": "apply",
+          "argument": "__nasaq_pipe_0",
+          "line": 11
+        },
+        {
+          "variable": "__nasaq_pipe_2",
+          "alias": "scale",
+          "method": "double",
+          "argument": "__nasaq_pipe_1",
+          "line": 12
+        },
+        {
+          "variable": "__nasaq_pipe_3",
+          "alias": "clamp",
+          "method": "limit",
+          "argument": "__nasaq_pipe_2",
+          "line": 13
+        },
+        {
+          "variable": "__nasaq_pipe_4",
+          "alias": "offset",
+          "method": "add",
+          "argument": "__nasaq_pipe_3",
+          "line": 14
+        },
+        {
+          "variable": "__nasaq_pipe_5",
+          "alias": "inspect",
+          "method": "describe",
+          "argument": "__nasaq_pipe_4",
+          "line": 15
+        }
+      ],
+      "returns": "__nasaq_pipe_5"
+    }
+  },
+  {
+    "id": "python-form",
+    "source": "# وحدة C معزولة عبر WASM، وليست تنفيذ Python\nuse wasm \"wasmdouble@1.0.0\" as safe\n\ndef double(input: NumberValue):\n    return input |> safe.double_value",
+    "program": {
+      "imports": [
+        {
+          "language": "wasm",
+          "component": "wasmdouble@1.0.0",
+          "alias": "safe",
+          "line": 2
+        }
+      ],
+      "flow": "double",
+      "parameter": "input",
+      "inputType": "NumberValue",
+      "steps": [
+        {
+          "variable": "__nasaq_pipe_0",
+          "alias": "safe",
+          "method": "double_value",
+          "argument": "input",
+          "line": 5
+        }
+      ],
+      "returns": "__nasaq_pipe_0"
+    }
+  },
+  {
+    "id": "task-batch",
+    "source": "use python \"batchstats@1.0.0\" as stats\n\ndef summarize(input: TaskBatch):\n    return input |> stats.summarize",
+    "program": {
+      "imports": [
+        {
+          "language": "python",
+          "component": "batchstats@1.0.0",
+          "alias": "stats",
+          "line": 1
+        }
+      ],
+      "flow": "summarize",
+      "parameter": "input",
+      "inputType": "TaskBatch",
+      "steps": [
+        {
+          "variable": "__nasaq_pipe_0",
+          "alias": "stats",
+          "method": "summarize",
+          "argument": "input",
+          "line": 4
+        }
+      ],
+      "returns": "__nasaq_pipe_0"
+    }
+  }
+]
