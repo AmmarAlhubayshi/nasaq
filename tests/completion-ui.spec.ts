@@ -1,0 +1,26 @@
+import { test, expect } from "@playwright/test";
+const source = 'use typescript "numbers" as n;\nflow x(v: Order) { let r = n.';
+test("incomplete member completion accepts Enter, dismisses Escape and stays local", async ({ page }) => {
+  await page.goto("/");
+  const editor = page.getByRole("textbox", { name: "مصدر لغة نسق" });
+  await editor.fill(source);
+  await editor.press("Control+End");
+  await editor.press("Control+Space");
+  await expect(page.locator(".completion-strip button")).toContainText("prepare");
+  await editor.press("Escape");
+  await expect(page.locator(".completion-strip button")).toHaveCount(0);
+  await editor.press("Control+Space");
+  await editor.press("Enter");
+  await expect(editor).toHaveValue(source + "prepare");
+  await expect(page.getByRole("button", { name: "تشغيل المسار", exact: true })).toBeDisabled();
+  await editor.fill(source + "\n# n.");
+  await editor.press("Control+End");
+  await editor.press("Control+Space");
+  await expect(page.locator(".completion-strip button")).toHaveCount(0);
+  await editor.fill(source + "pr");
+  await editor.press("Control+End");
+  await editor.press("Control+Space");
+  await page.locator(".completion-strip button").click();
+  await expect(editor).toHaveValue(source + "prepare");
+  await expect(editor).toBeFocused();
+});
