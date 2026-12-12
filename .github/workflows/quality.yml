@@ -1,0 +1,68 @@
+name: Nasaq quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nasaq-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-quality:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      CI: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      NASAQ_NATIVE_TOOLCHAIN: zig
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.20.0'
+          cache: npm
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.15'
+      - name: Set up dotnet
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '9.0.318'
+      - name: Install locked JavaScript dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install pinned WASM compiler
+        run: python -m pip install ziglang==0.17.1
+      - name: Install Chromium for pinned Playwright
+        run: node node_modules/@playwright/test/cli.js install chromium
+      - name: Build C and C++
+        run: npm run native:build
+      - name: Build WASM
+        run: npm run wasm:build
+      - name: Build Csharp
+        run: npm run dotnet:build
+      - name: Verify all runtime targets, cold protocol, unit and production browser paths
+        run: npm run ci:verify
+      - name: Retain metadata summary only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nasaq-ci-summary-windows
+          path: ci-results/summary.json
+          if-no-files-found: warn
+          retention-days: 7
