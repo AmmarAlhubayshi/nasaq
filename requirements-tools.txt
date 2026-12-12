@@ -1,0 +1,3 @@
+# Project-scoped development tools; never required by the application workers.
+graphifyy==0.9.108
+ziglang==0.17.1

@@ -1,0 +1,52 @@
+{
+  "name": "nasaq-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local-first polyglot orchestration language and workbench.",
+  "scripts": {
+    "lsp": "tsx src/lsp/main.ts --stdio",
+    "editor:build": "tsx scripts/build-editor.ts",
+    "editor:test": "npm run editor:build && node --use-system-ca --import tsx scripts/test-editor-host.ts",
+    "nasaq": "tsx src/cli.ts",
+    "dev": "tsx src/server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx src/server/index.ts --production",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "check": "tsc --noEmit",
+    "native:build": "tsx scripts/build-native.ts",
+    "graph": "tsx scripts/graph.ts",
+    "doctor": "tsx scripts/doctor.ts",
+    "ci:verify": "tsx scripts/ci-verify.ts",
+    "evaluate": "tsx scripts/evaluate-intent.ts",
+    "quality": "npm run check && npm test && npm run evaluate && npm run conformance && npm run test:browser",
+    "dotnet:build": "tsx scripts/build-dotnet.ts",
+    "conformance": "tsx scripts/conformance.ts",
+    "wasm:build": "tsx scripts/build-wasm.ts",
+    "evaluate:ai": "tsx scripts/evaluate-local-ai.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.5",
+    "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.20.0",
+    "vite": "^7.0.0",
+    "vscode-languageserver": "11.0.0",
+    "vscode-languageserver-textdocument": "1.0.16"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vscode/test-electron": "3.1.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.0",
+    "vscode-languageclient": "9.0.1"
+  }
+}
