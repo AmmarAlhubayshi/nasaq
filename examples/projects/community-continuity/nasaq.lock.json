@@ -1,0 +1,24 @@
+{
+  "format": "nasaq-lock/1",
+  "manifestHash": "126a988956ad6f23f909c7687aedfc1b2a8c5666475c5bd1fd1b073247af6b85",
+  "languageVersion": "nasaq-language/0.2",
+  "entry": "main.nasq",
+  "files": [
+    {
+      "path": "main.nasq",
+      "sha256": "612633510776983de8a3ca1c3111ae0568c85206fca2b807fad8916e8cd838d8",
+      "flow": "readiness",
+      "input": "TaskBatch",
+      "output": "TaskSummary"
+    }
+  ],
+  "components": [
+    {
+      "id": "batchstats",
+      "language": "python",
+      "version": "1.0.0",
+      "sha256": "52b4f20665eb2f219c9c6a9a98ffc1277430eb1b9d054667c60035a9c9163407"
+    }
+  ],
+  "execution": "not-performed"
+}

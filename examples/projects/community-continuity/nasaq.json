@@ -1,0 +1,7 @@
+{
+  "format": "nasaq-project/1",
+  "languageVersion": "nasaq-language/0.2",
+  "entry": "main.nasq",
+  "files": ["main.nasq"],
+  "components": [{ "id": "batchstats", "language": "python", "version": "1.0.0" }]
+}

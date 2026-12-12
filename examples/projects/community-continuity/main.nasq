@@ -1,0 +1,5 @@
+# مراجعة جاهزية مركز مجتمعي — مثال تعليمي، تُدخل حالة المهام يدويًا
+use python "batchstats@1.0.0" as checklist
+
+def readiness(input: TaskBatch) -> TaskSummary:
+    return input |> checklist.summarize
